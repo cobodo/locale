@@ -33,7 +33,7 @@ module Locale
       module Kernel32
         extend Fiddle::Importer
         dlload "kernel32.dll"
-        extern "int GetThreadLocale()"
+        extern "unsigned short GetUserDefaultUILanguage()"
       end
 
       include Win32Table
@@ -64,7 +64,7 @@ module Locale
         if @@current_locale_id
           @@current_locale_id
         else
-          Kernel32.GetThreadLocale
+          Kernel32.GetUserDefaultUILanguage
         end
       end
 
